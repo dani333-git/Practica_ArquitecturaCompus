@@ -1,0 +1,92 @@
+[0;34m==========================================
+  Benchmark AoS vs SoA
+  Análisis de Rendimiento y Energía
+==========================================[0m
+
+[0;32m✓ perf disponible - se medirán métricas detalladas[0m
+
+[1;33mConfiguraciones de prueba:[0m
+  - config1.txt (600x600) + scene2.txt
+  - config2.txt (400x225) + scene2.txt
+  - config3.txt (1200x675) + scene2.txt
+  - config4.txt (1800x1012) + scene2.txt
+  Repeticiones: 3
+
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34m📊 Benchmark: 3º[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config1.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=1)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config1.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=1)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config1.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=2)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config1.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=2)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config1.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=3)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config1.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=3)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34m📊 Benchmark: 3º[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config2.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=1)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config2.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=1)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config2.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=2)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config2.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=2)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config2.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=3)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config2.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=3)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34m📊 Benchmark: 3º[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config3.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=1)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config3.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=1)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config3.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=2)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config3.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=2)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config3.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=3)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config3.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=3)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34m📊 Benchmark: 3º[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config4.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=1)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config4.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=1)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config4.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=2)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config4.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=2)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando AoS (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config4.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=3)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+[0;34m  Ejecutando SoA (config=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/configs/config4.txt, scene=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/test_data/scenes/scene2.txt, rep=3)...[0m
+[0;32m    ✓ Tiempo: s, IPC: , Cache miss rate: %[0m
+
+[0;34m==========================================
+  BENCHMARK COMPLETADO
+==========================================[0m
+Resultados guardados en: [0;32m/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/benchmark_results/benchmark_results.csv[0m
+Imágenes generadas en: [0;32m/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/benchmark_results/[0m
+
+[1;33mResumen de métricas:[0m
+  - Tiempo de ejecución (seconds)
+  - IPC (instructions per cycle)
+  - Cache miss rate (%)
+  - Branch miss rate (%)
+
+[0;32m✓ Ejecuta generate_graphs.py para crear gráficas[0m

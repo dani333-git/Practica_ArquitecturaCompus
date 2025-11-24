@@ -1,0 +1,58 @@
+--- Procesando: C3-S3 (AoS) ---
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config3.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene3.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm
+
+Configuración cargada:
+  Resolución: 1200x675 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.6
+  Muestras por píxel: 200
+  Profundidad máxima: 100
+  Campo de visión: 50°
+Escena cargada: 6 materiales, 6 objetos
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm generado (1200x675 píxeles)
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config3.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene3.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm
+
+Configuración cargada:
+  Resolución: 1200x675 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.6
+  Muestras por píxel: 200
+  Profundidad máxima: 100
+  Campo de visión: 50°
+Escena cargada: 6 materiales, 6 objetos
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm generado (1200x675 píxeles)
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config3.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene3.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm
+
+Configuración cargada:
+  Resolución: 1200x675 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.6
+  Muestras por píxel: 200
+  Profundidad máxima: 100
+  Campo de visión: 50°
+Escena cargada: 6 materiales, 6 objetos
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm generado (1200x675 píxeles)
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config3.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene3.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm
+
+Configuración cargada:
+  Resolución: 1200x675 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.6
+  Muestras por píxel: 200
+  Profundidad máxima: 100
+  Campo de visión: 50°
+Escena cargada: 6 materiales, 6 objetos
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm generado (1200x675 píxeles)
+--- COMPLETADO: C3-S3 (AoS) ---

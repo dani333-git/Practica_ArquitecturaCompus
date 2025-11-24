@@ -1,0 +1,4 @@
+# Configuración con datos extra
+image_width: 400
+gamma: 2.2 3.5 99
+samples_per_pixel: 5

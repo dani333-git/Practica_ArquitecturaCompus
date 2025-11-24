@@ -1,0 +1,14 @@
+# started on Thu Oct 30 16:31:55 2025
+
+
+ Performance counter stats for '/home/alumnos/a0525972/render-2025-a-m80-05/out/build/default/soa/Release/render-soa /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config4.txt /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene4.txt /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm' (2 runs):
+
+   778.787.832.407      instructions                     #    2,03  insn per cycle           ( +-  0,00% )
+   383.142.208.391      cycles                                                               ( +-  0,32% )
+         1.253.667      cache-references                                                     ( +- 13,59% )
+           171.596      cache-misses                     #   15,841 % of all cache refs      ( +-  5,77% )
+   108.111.147.822      branches                                                             ( +-  0,00% )
+     1.167.047.424      branch-misses                    #    1,08% of all branches          ( +-  0,00% )
+
+           115,328 +- 0,370 seconds time elapsed  ( +-  0,32% )
+

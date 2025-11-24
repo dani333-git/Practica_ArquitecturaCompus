@@ -1,0 +1,5 @@
+# Escena con material no definido
+matte: mat_gray 0.5 0.5 0.5
+
+sphere: 0.0 0.0 -1.0 0.5 mat_undefined
+sphere: 1.0 0.0 -1.0 0.3 mat_gray

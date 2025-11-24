@@ -1,0 +1,9 @@
+# started on Thu Oct 30 16:30:59 2025
+
+
+ Performance counter stats for 'system wide' (5 runs):
+
+             10,44 Joules power/energy-pkg/                                                    ( +-  2,64% )
+
+            1,4311 +- 0,0461 seconds time elapsed  ( +-  3,22% )
+

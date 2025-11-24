@@ -1,0 +1,43 @@
+--- Procesando: config4 con scene4 (SOLO AoS) ---
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config4.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene4.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c4_aos.ppm
+
+Configuración cargada:
+  Resolución: 1800x1012 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.2
+  Muestras por píxel: 20
+  Profundidad máxima: 9
+  Campo de visión: 20°
+Escena cargada: 18 materiales, 32 objetos
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c4_aos.ppm generado (1800x1012 píxeles)
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config4.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene4.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c4_aos.ppm
+
+Configuración cargada:
+  Resolución: 1800x1012 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.2
+  Muestras por píxel: 20
+  Profundidad máxima: 9
+  Campo de visión: 20°
+Escena cargada: 18 materiales, 32 objetos
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c4_aos.ppm generado (1800x1012 píxeles)
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config4.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene4.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c4_aos.ppm
+
+Configuración cargada:
+  Resolución: 1800x1012 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.2
+  Muestras por píxel: 20
+  Profundidad máxima: 9
+  Campo de visión: 20°
+Escena cargada: 18 materiales, 32 objetos
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c4_aos.ppm generado (1800x1012 píxeles)

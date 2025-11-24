@@ -1,0 +1,4 @@
+# Configuración con clave desconocida
+image_width: 400
+gamma_value: 2.2
+samples_per_pixel: 5

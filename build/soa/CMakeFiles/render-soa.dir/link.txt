@@ -1,0 +1,1 @@
+/usr/bin/c++ "CMakeFiles/render-soa.dir/src/main.cpp.o" "CMakeFiles/render-soa.dir/src/soa_image.cpp.o" "CMakeFiles/render-soa.dir/src/soa_scene.cpp.o" -o render-soa  ../common/libcommon.a 

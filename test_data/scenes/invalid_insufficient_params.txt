@@ -1,0 +1,4 @@
+# Escena con parámetros insuficientes
+matte: mat_gray 0.5 0.5
+
+sphere: mat_gray 0.0 0.0 -1.0 0.5

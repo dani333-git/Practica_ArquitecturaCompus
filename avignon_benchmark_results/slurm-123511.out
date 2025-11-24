@@ -1,0 +1,112 @@
+--- Procesando: config3 con scene3 (SOLO SoA) ---
+=== Ray Tracer SOA (Structure of Arrays) ===
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config3.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene3.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm
+
+Configuración cargada:
+  Resolución: 1200x675 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.6
+  Muestras por píxel: 200
+  Profundidad máxima: 100
+  Campo de visión: 50°
+
+Creando búfer de imagen (SOA) de 1200x675...
+  Memoria reservada: 2.31743 MB
+
+Renderizando........... ✓
+
+Guardando imagen en /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm...
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm generado (1200x675 píxeles)
+  Estructura: SOA (Structure of Arrays)
+=== Ray Tracer SOA (Structure of Arrays) ===
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config3.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene3.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm
+
+Configuración cargada:
+  Resolución: 1200x675 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.6
+  Muestras por píxel: 200
+  Profundidad máxima: 100
+  Campo de visión: 50°
+
+Creando búfer de imagen (SOA) de 1200x675...
+  Memoria reservada: 2.31743 MB
+
+Renderizando........... ✓
+
+Guardando imagen en /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm...
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm generado (1200x675 píxeles)
+  Estructura: SOA (Structure of Arrays)
+=== Ray Tracer SOA (Structure of Arrays) ===
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config3.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene3.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm
+
+Configuración cargada:
+  Resolución: 1200x675 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.6
+  Muestras por píxel: 200
+  Profundidad máxima: 100
+  Campo de visión: 50°
+
+Creando búfer de imagen (SOA) de 1200x675...
+  Memoria reservada: 2.31743 MB
+
+Renderizando........... ✓
+
+Guardando imagen en /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm...
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm generado (1200x675 píxeles)
+  Estructura: SOA (Structure of Arrays)
+=== Ray Tracer SOA (Structure of Arrays) ===
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config3.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene3.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm
+
+Configuración cargada:
+  Resolución: 1200x675 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.6
+  Muestras por píxel: 200
+  Profundidad máxima: 100
+  Campo de visión: 50°
+
+Creando búfer de imagen (SOA) de 1200x675...
+  Memoria reservada: 2.31743 MB
+
+Renderizando........... ✓
+
+Guardando imagen en /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm...
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm generado (1200x675 píxeles)
+  Estructura: SOA (Structure of Arrays)
+=== Ray Tracer SOA (Structure of Arrays) ===
+Parámetros:
+  Archivo de configuración: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config3.txt
+  Archivo de escena: /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene3.txt
+  Archivo de salida: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm
+
+Configuración cargada:
+  Resolución: 1200x675 píxeles
+  Relación de aspecto: 16:9
+  Gamma: 2.6
+  Muestras por píxel: 200
+  Profundidad máxima: 100
+  Campo de visión: 50°
+
+Creando búfer de imagen (SOA) de 1200x675...
+  Memoria reservada: 2.31743 MB
+
+Renderizando........... ✓
+
+Guardando imagen en /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm...
+✓ Render completado: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp_image_c3_soa.ppm generado (1200x675 píxeles)
+  Estructura: SOA (Structure of Arrays)
+--- COMPLETADO: config3 (SoA) ---

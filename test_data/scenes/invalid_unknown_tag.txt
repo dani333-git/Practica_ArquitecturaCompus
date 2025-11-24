@@ -1,0 +1,5 @@
+# Escena con etiqueta desconocida
+matte: mat_gray 0.5 0.5 0.5
+
+triangle: 0.0 0.0 0.0 1.0 1.0 0.0 0.0 1.0 0.0 mat_gray
+sphere: 0.0 0.0 -1.0 0.5 mat_gray

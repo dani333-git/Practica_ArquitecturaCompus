@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/image-diff.dir/link.d "CMakeFiles/image-diff.dir/main.cpp.o" "CMakeFiles/image-diff.dir/image_diff.cpp.o" -o image-diff

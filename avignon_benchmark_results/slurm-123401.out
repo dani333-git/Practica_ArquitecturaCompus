@@ -1,0 +1,10 @@
+=================================================
+INICIANDO BENCHMARK DE RENDIMIENTO EN AVIGNON
+=================================================
+Fecha: jue 30 oct 2025 13:13:40 CET
+Nodo: c59
+Repeticiones por test: 5
+Resultados en: /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results
+-------------------------------------------------
+ERROR: Ejecutables no encontrados en /home/alumnos/a0525972/render-2025-a-m80-05/out/build/gcc-release
+Por favor, ejecuta el script 'build.sh' primero con sbatch.

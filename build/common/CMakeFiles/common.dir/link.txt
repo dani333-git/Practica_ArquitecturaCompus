@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcommon.a CMakeFiles/common.dir/src/vector.cpp.o CMakeFiles/common.dir/src/esfera.cpp.o CMakeFiles/common.dir/src/cilindro.cpp.o CMakeFiles/common.dir/src/material.cpp.o CMakeFiles/common.dir/src/scene.cpp.o CMakeFiles/common.dir/src/config.cpp.o
+/usr/bin/ranlib libcommon.a

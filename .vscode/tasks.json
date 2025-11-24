@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build (Release)",
+      "type": "shell",
+      "command": "cmake --preset gcc-release; cmake --build --preset gcc-release --target render-aos --parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests (Release)",
+      "type": "shell",
+      "command": "cmake --preset gcc-release; cmake --build --preset gcc-release --target utcommon --parallel; ${workspaceFolder}\\out\\build\\default\\Release\\utcommon.exe",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run AOS",
+      "type": "shell",
+      "command": "${workspaceFolder}\\out\\build\\default\\Release\\render-aos.exe",
+      "problemMatcher": []
+    },
+    {
+      "label": "Clang-tidy",
+      "type": "shell",
+      "command": "cmake --preset clang-tidy; cmake --build --preset clang-tidy-debug --parallel",
+      "problemMatcher": []
+    }
+  ]
+}

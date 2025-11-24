@@ -1,0 +1,9 @@
+{
+  "cmake.configureOnOpen": true,
+  "cmake.preferredGenerators": [
+    "Ninja Multi-Config"
+  ],
+  "cmake.configurePreset": "default",
+  "cmake.buildPreset": "gcc-release",
+  "C_Cpp.default.compilerPath": "/usr/bin/g++"
+}

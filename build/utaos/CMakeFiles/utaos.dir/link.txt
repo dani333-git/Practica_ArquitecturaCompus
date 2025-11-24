@@ -1,0 +1,1 @@
+/usr/bin/c++ --coverage CMakeFiles/utaos.dir/test_aos_basic.cpp.o -o utaos  ../common/libcommon.a ../lib/libgtest_main.a ../lib/libgtest.a 

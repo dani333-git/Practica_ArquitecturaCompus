@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/CMakeFiles/gsl-populate"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/CMakeFiles/gsl-populate.rule"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/CMakeFiles/gsl-populate-complete.rule"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/gsl-populate-prefix/src/gsl-populate-stamp/gsl-populate-build.rule"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/gsl-populate-prefix/src/gsl-populate-stamp/gsl-populate-configure.rule"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/gsl-populate-prefix/src/gsl-populate-stamp/gsl-populate-download.rule"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/gsl-populate-prefix/src/gsl-populate-stamp/gsl-populate-install.rule"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/gsl-populate-prefix/src/gsl-populate-stamp/gsl-populate-mkdir.rule"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/gsl-populate-prefix/src/gsl-populate-stamp/gsl-populate-patch.rule"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/gsl-populate-prefix/src/gsl-populate-stamp/gsl-populate-test.rule"
+		},
+		{
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/practica_1/render-2025-a-m80-05/build/_deps/gsl-subbuild/gsl-populate-prefix/src/gsl-populate-stamp/gsl-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"gsl-populate"
+		],
+		"name" : "gsl-populate"
+	}
+}

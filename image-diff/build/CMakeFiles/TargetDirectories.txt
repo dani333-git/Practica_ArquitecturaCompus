@@ -1,0 +1,3 @@
+/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/image-diff/build/CMakeFiles/image-diff.dir
+/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/image-diff/build/CMakeFiles/edit_cache.dir
+/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/image-diff/build/CMakeFiles/rebuild_cache.dir

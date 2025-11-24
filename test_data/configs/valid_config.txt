@@ -1,0 +1,12 @@
+# Configuración válida para pruebas
+image_width: 400
+aspect_ratio: 16 9
+gamma: 2.2
+samples_per_pixel: 5
+max_depth: 5
+field_of_view: 90.0
+camera_position: 0.0 0.0 1.0
+camera_target: 0.0 0.0 -1.0
+camera_north: 0.0 1.0 0.0
+background_dark_color: 0.25 0.5 1.0
+background_light_color: 1.0 1.0 1.0

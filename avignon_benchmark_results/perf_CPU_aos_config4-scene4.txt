@@ -1,0 +1,14 @@
+# started on Thu Oct 30 16:31:24 2025
+
+
+ Performance counter stats for '/home/alumnos/a0525972/render-2025-a-m80-05/out/build/default/aos/Release/render-aos /home/alumnos/a0525972/render-2025-a-m80-05/test_data/configs/config4.txt /home/alumnos/a0525972/render-2025-a-m80-05/test_data/scenes/scene4.txt /home/alumnos/a0525972/render-2025-a-m80-05/avignon_benchmark_results/temp.ppm' (2 runs):
+
+ 1.049.368.029.171      instructions                     #    2,05  insn per cycle           ( +-  0,00% )
+   512.546.853.568      cycles                                                               ( +-  0,04% )
+         1.815.598      cache-references                                                     ( +- 38,31% )
+           171.071      cache-misses                     #    6,812 % of all cache refs      ( +- 12,25% )
+   150.322.680.255      branches                                                             ( +-  0,00% )
+       855.509.295      branch-misses                    #    0,57% of all branches          ( +-  0,02% )
+
+          152,7020 +- 0,0720 seconds time elapsed  ( +-  0,05% )
+
