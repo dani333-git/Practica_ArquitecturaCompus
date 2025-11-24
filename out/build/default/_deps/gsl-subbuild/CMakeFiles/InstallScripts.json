@@ -1,0 +1,11 @@
+{
+	"Configs" : 
+	[
+		"Debug"
+	],
+	"InstallScripts" : 
+	[
+		"/workspace/out/build/default/_deps/gsl-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
