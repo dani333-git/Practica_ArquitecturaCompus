@@ -10,6 +10,15 @@
 #include <random>    // Para muestreo aleatorio (antialiasing)
 #include <span>      // Para std::span (evitar aritmética de punteros al manejar argv)
 #include <string>    // Para std::string
+#include <vector>    // Para almacenar el buffer de píxeles
+
+// Bibliotecas de TBB para paralelización
+#include <tbb/blocked_range2d.h>             // Para rangos 2D en parallel_for
+#include <tbb/enumerable_thread_specific.h>  // Para almacenamiento local al hilo
+#include <tbb/global_control.h>              // Para controlar el número de hilos
+#include <tbb/parallel_for.h>                // Para iteraciones paralelas
+#include <tbb/partitioner.h>                 // Para estrategias de partición
+#include <tbb/task_arena.h>                  // Para consultar el nivel de concurrencia
 
 // Cabeceras del proyecto
 #include "../../common/include/camera.hpp"
@@ -24,38 +33,33 @@
 using aos::raytracer::ray_color;    // Función principal de trazado de rayos
 using aos::raytracer::write_color;  // Función para escribir colores en formato PPM
 
-/**
- * @brief Genera un número aleatorio thread-safe usando generadores locales al hilo
- *
- * Esta función implementa el patrón de generación de números aleatorios para
- * programación paralela usando thread_local. Cada hilo obtiene su propio generador
- * con una semilla única generada a partir de un contador atómico global.
- *
- * Siguiendo el patrón del enunciado (Listado 4):
- * - counter: Variable atómica estática compartida por todos los hilos
- * - thread_rng: Generador local al hilo, cada hilo tiene su propia copia
- * - thread_dist: Distribución local al hilo
- *
- * @param seed_base Semilla base para inicializar los generadores
- * @return double Número aleatorio en el rango [0.0, 1.0)
- */
-double random_double_thread_safe(std::uint64_t seed_base) {
-  // Contador atómico estático: se incrementa cada vez que un nuevo hilo
-  // necesita inicializar su generador. Compartido por todos los hilos.
-  static std::atomic<std::uint64_t> counter{0};
+namespace {
 
-  // Generador local al hilo: cada hilo tiene su propia copia.
-  // Se inicializa la primera vez que el hilo entra en esta función.
-  thread_local std::mt19937 thread_rng{[seed_base]() {
-    std::uint64_t const thread_seed = seed_base + counter.fetch_add(1);
-    return thread_seed;
-  }()};
+  /**
+   * @brief Genera un número aleatorio thread-safe usando generadores locales al hilo con TBB
+   *
+   * Esta función implementa el patrón de generación de números aleatorios para
+   * programación paralela usando tbb::enumerable_thread_specific
+   *
+   * Cada hilo obtiene su propio generador con una semilla única generada a partir
+   * de un contador atómico global (inicializado en el main).
+   *
+   * @param thread_rngs  Objeto TBB con almacenamiento local al hilo para generadores
+   * @param thread_dists Objeto TBB con almacenamiento local al hilo para distribuciones
+   * @return double Número aleatorio en el rango [0.0, 1.0)
+   */
+  double random_double_tbb(
+      tbb::enumerable_thread_specific<std::mt19937> & thread_rngs,
+      tbb::enumerable_thread_specific<std::uniform_real_distribution<double>> & thread_dists) {
+    // Accede al generador local del hilo actual
+    auto & rng = thread_rngs.local();
+    // Accede a la distribución local del hilo actual
+    auto & dist = thread_dists.local();
+    // Genera y retorna un número aleatorio
+    return dist(rng);
+  }
 
-  // Distribución uniforme local al hilo
-  thread_local std::uniform_real_distribution<double> thread_dist(0.0, 1.0);
-
-  return thread_dist(thread_rng);
-}
+}  // namespace
 
 /**
  * @brief Función principal del programa de renderizado
@@ -143,11 +147,34 @@ int main(int argc, char * argv[]) {
   }
 
   // Escribe la cabecera del formato PPM (P3 = ASCII, P6 = binario)
-  // Formato: "P3\n<ancho> <alto>\n<valor_máximo>\n"
   out << "P3\n" << image_width << ' ' << image_height << "\n255\n";
 
-  // Almacenar semilla base para generadores thread-local
-  std::uint64_t const seed_base = static_cast<std::uint64_t>(cfg.ray_rng_seed);
+  // CONFIGURACIÓN DE PARALELIZACIÓN 
+
+  // Semilla base para generadores aleatorios
+  auto const seed_base = static_cast<std::uint64_t>(cfg.ray_rng_seed);
+
+  // Control del número de hilos
+
+  // Lo que sigue implementa el patrón para limitar el número de hilos usados por TBB
+  // Descomentar para limitar el número de hilos (útil para experimentar)
+  // tbb::global_control limit_threads{tbb::global_control::max_allowed_parallelism, 8};
+
+  // Consultar el nivel de concurrencia que usará TBB
+  int const num_threads = tbb::this_task_arena::max_concurrency();
+  std::cout << "Número de hilos TBB: " << num_threads << "\n\n";
+
+  // Inicialización de generadores aleatorios locales al hilo con TBB
+  // Lo que sigue implementa el patrón de generación de números aleatorios para programación paralela usando tbb::enumerable_thread_specific 
+  tbb::enumerable_thread_specific<std::mt19937> thread_rngs{[seed_base] {
+    static std::atomic<std::uint64_t> counter{0};
+    auto const next_id = counter.fetch_add(1);  // Obtener un ID único por hilo
+    return std::mt19937{seed_base + next_id};                       // Devuelve un generador con semilla única
+  }};
+
+  // Distribución uniforme [0.0, 1.0) para muestreo
+  tbb::enumerable_thread_specific<std::uniform_real_distribution<double>> thread_dists{
+    [] { return std::uniform_real_distribution<double>(0.0, 1.0); }};
 
   // Convertir colores de fondo de std::array a render::vector
   vector light_color{cfg.background_light_color[0], cfg.background_light_color[1],
@@ -155,37 +182,84 @@ int main(int argc, char * argv[]) {
   vector dark_color{cfg.background_dark_color[0], cfg.background_dark_color[1],
                     cfg.background_dark_color[2]};
 
-  // Itera sobre cada píxel de la imagen
-  // j: fila (de arriba a abajo, por eso va de height-1 a 0)
-  // i: columna (de izquierda a derecha)
-  for (int j = image_height - 1; j >= 0; --j) {
-    for (int i = 0; i < image_width; ++i) {
-      // Muestreo por píxel (antialiasing): promediamos N muestras
-      // Antialiasing mediante jittering: se añade un desplazamiento aleatorio
-      // Antialiasing es una técnica para reducir el aliasing (bordes dentados)
-      // Jittering lo que hace es añadir un pequeño desplazamiento aleatorio a las coordenadas del
-      // píxel para suavizar los bordes y reducir el efecto de aliasing.
-      render::vector pixel_color{0.0, 0.0, 0.0};
-      for (int s = 0; s < cfg.samples_per_pixel; ++s) {
-        double su = (i + random_double_thread_safe(seed_base)) /
-                    static_cast<double>(image_width);  // Muestreo aleatorio thread-safe en u
-        double sv = (j + random_double_thread_safe(seed_base)) /
-                    static_cast<double>(image_height);  // Muestreo aleatorio thread-safe en v
-        rayo r = cam.get_ray(su, sv);
 
-        // Calcula color recursivamente
-        pixel_color = pixel_color + ray_color(r, world, cfg.max_depth, light_color, dark_color);
-      }
+  // BUFFER PARA ALMACENAMIENTO PARALELO 
 
-      // Escala por número de muestras y aplica corrección gamma
-      double scale = 1.0 / static_cast<double>(cfg.samples_per_pixel);
-      double rcol  = std::pow(pixel_color.get_x() * scale, 1.0 / cfg.gamma);
-      double gcol  = std::pow(pixel_color.get_y() * scale, 1.0 / cfg.gamma);
-      double bcol  = std::pow(pixel_color.get_z() * scale, 1.0 / cfg.gamma);
+  // Buffer para almacenar colores calculados en paralelo
+  // Se escribe en paralelo y luego se vuelca al archivo secuencialmente
+  std::vector<render::vector> pixel_buffer(static_cast<size_t>(image_width) *
+                                           static_cast<size_t>(image_height));
 
-      render::vector color{rcol, gcol, bcol};
-      write_color(out, color);
-    }
+  // RENDERIZADO PARALELO CON TBB 
+
+  // Tamaño de grano (grain size)
+
+  // Valores más grandes = menos subdivisiones, menos overhead
+  // Valores más pequeños = más subdivisiones, mejor balance de carga
+  int const grain_size_rows = 1;  // Tamaño de grano para filas (ajustable)
+  int const grain_size_cols = 1;  // Tamaño de grano para columnas (ajustable)
+
+  // Rango 2D: filas [0, image_height), columnas [0, image_width)
+  // Aqui lo que hacemos es definir el rango 2D para que TBB pueda dividir el trabajo entre hilos
+  tbb::blocked_range2d<int> range(0, image_height, grain_size_rows, 0, image_width,
+                                  grain_size_cols);
+
+  // Estrategia de partición
+
+  // - auto_partitioner: Optimiza automáticamente (RECOMENDADO)
+  // - simple_partitioner: División recursiva simple
+  // - static_partitioner: División estática sin balance de carga
+  tbb::auto_partitioner partitioner;  // Cambiar según experimentación
+
+  // Bucle paralelo principal
+  tbb::parallel_for(
+      range,
+      [&](tbb::blocked_range2d<int> const & r) {
+        // Cada hilo procesa un subrango de píxeles
+        for (int j = r.rows().begin(); j < r.rows().end(); ++j) {
+          for (int i = r.cols().begin(); i < r.cols().end(); ++i) {
+            // Muestreo por píxel (antialiasing): promediamos N muestras
+            // Antialiasing mediante jittering: se añade un desplazamiento aleatorio
+            render::vector pixel_color{0.0, 0.0, 0.0};
+
+            for (int s = 0; s < cfg.samples_per_pixel; ++s) {
+              // Genera números aleatorios usando generadores locales al hilo
+              double const su = (i + random_double_tbb(thread_rngs, thread_dists)) /
+                                static_cast<double>(image_width);
+              double const sv = (j + random_double_tbb(thread_rngs, thread_dists)) /
+                                static_cast<double>(image_height);
+
+              rayo r = cam.get_ray(su, sv);
+
+              // Calcula color recursivamente
+              pixel_color =
+                  pixel_color + ray_color(r, world, cfg.max_depth, light_color, dark_color);
+            }
+
+            // Escala por número de muestras y aplica corrección gamma
+            // Lo que sigue implementa la corrección gamma y el escalado del color promedio por píxel
+            double const scale = 1.0 / static_cast<double>(cfg.samples_per_pixel);
+            double const rcol  = std::pow(pixel_color.get_x() * scale, 1.0 / cfg.gamma);
+            double const gcol  = std::pow(pixel_color.get_y() * scale, 1.0 / cfg.gamma);
+            double const bcol  = std::pow(pixel_color.get_z() * scale, 1.0 / cfg.gamma);
+
+            render::vector color{rcol, gcol, bcol};
+
+            // Calcula índice en el buffer (fila j invertida para formato PPM), es decir, la fila 0 en la imagen es la última en el buffer
+            auto const buffer_row = static_cast<size_t>(image_height - 1 - j);   // Fila invertida porque PPM empieza desde abajo
+            auto const buffer_idx =                                              
+                buffer_row * static_cast<size_t>(image_width) + static_cast<size_t>(i);  
+            pixel_buffer[buffer_idx] = color;
+          }
+        }
+      },
+      partitioner);
+
+  // ESCRITURA SECUENCIAL AL ARCHIVO 
+
+  // Escribe todos los píxeles al archivo PPM en orden
+  for (auto const & color : pixel_buffer) {
+    write_color(out, color);
   }
 
   // Cierra el archivo de salida
