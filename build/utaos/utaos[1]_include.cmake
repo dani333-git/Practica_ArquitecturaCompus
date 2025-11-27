@@ -1,5 +1,0 @@
-if(EXISTS "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/build/utaos/utaos[1]_tests.cmake")
-  include("/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/practica_1/render-2025-a-m80-05/build/utaos/utaos[1]_tests.cmake")
-else()
-  add_test(utaos_NOT_BUILT utaos_NOT_BUILT)
-endif()

@@ -1,1 +1,0 @@
-/usr/bin/c++ --coverage CMakeFiles/utsoa.dir/__/soa/src/soa_image.cpp.o CMakeFiles/utsoa.dir/__/soa/src/soa_scene.cpp.o CMakeFiles/utsoa.dir/test_soa_image.cpp.o CMakeFiles/utsoa.dir/test_soa_scene.cpp.o -o utsoa  ../common/libcommon.a ../lib/libgtest_main.a ../lib/libgtest.a 

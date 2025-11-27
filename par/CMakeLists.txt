@@ -12,4 +12,6 @@ target_include_directories(render-par
 
 target_link_libraries(render-par 
 PRIVATE 
-    Microsoft.GSL::GSL common)
+    Microsoft.GSL::GSL common
+    TBB::tbb
+    )
