@@ -140,7 +140,7 @@ int main(int argc, char * argv[]) {
   }
 
   // Abre el archivo de salida en modo texto, sobrescribiendo si existe
-  std::ofstream out(output_file, std::ios::out bitor std::ios::trunc);
+  std::ofstream out(output_file, std::ios::out | std::ios::trunc);
   if (!out.is_open()) {
     std::cerr << "ERROR: No se pudo abrir " << output_file << " para escritura\n";
     return 1;  // Código de error
@@ -149,7 +149,7 @@ int main(int argc, char * argv[]) {
   // Escribe la cabecera del formato PPM (P3 = ASCII, P6 = binario)
   out << "P3\n" << image_width << ' ' << image_height << "\n255\n";
 
-  // CONFIGURACIÓN DE PARALELIZACIÓN 
+  // CONFIGURACIÓN DE PARALELIZACIÓN
 
   // Semilla base para generadores aleatorios
   auto const seed_base = static_cast<std::uint64_t>(cfg.ray_rng_seed);
@@ -165,11 +165,12 @@ int main(int argc, char * argv[]) {
   std::cout << "Número de hilos TBB: " << num_threads << "\n\n";
 
   // Inicialización de generadores aleatorios locales al hilo con TBB
-  // Lo que sigue implementa el patrón de generación de números aleatorios para programación paralela usando tbb::enumerable_thread_specific 
+  // Lo que sigue implementa el patrón de generación de números aleatorios para programación
+  // paralela usando tbb::enumerable_thread_specific
   tbb::enumerable_thread_specific<std::mt19937> thread_rngs{[seed_base] {
     static std::atomic<std::uint64_t> counter{0};
     auto const next_id = counter.fetch_add(1);  // Obtener un ID único por hilo
-    return std::mt19937{seed_base + next_id};                       // Devuelve un generador con semilla única
+    return std::mt19937{seed_base + next_id};   // Devuelve un generador con semilla única
   }};
 
   // Distribución uniforme [0.0, 1.0) para muestreo
@@ -182,15 +183,14 @@ int main(int argc, char * argv[]) {
   vector dark_color{cfg.background_dark_color[0], cfg.background_dark_color[1],
                     cfg.background_dark_color[2]};
 
-
-  // BUFFER PARA ALMACENAMIENTO PARALELO 
+  // BUFFER PARA ALMACENAMIENTO PARALELO
 
   // Buffer para almacenar colores calculados en paralelo
   // Se escribe en paralelo y luego se vuelca al archivo secuencialmente
   std::vector<render::vector> pixel_buffer(static_cast<size_t>(image_width) *
                                            static_cast<size_t>(image_height));
 
-  // RENDERIZADO PARALELO CON TBB 
+  // RENDERIZADO PARALELO CON TBB
 
   // Tamaño de grano (grain size)
 
@@ -237,7 +237,8 @@ int main(int argc, char * argv[]) {
             }
 
             // Escala por número de muestras y aplica corrección gamma
-            // Lo que sigue implementa la corrección gamma y el escalado del color promedio por píxel
+            // Lo que sigue implementa la corrección gamma y el escalado del color promedio por
+            // píxel
             double const scale = 1.0 / static_cast<double>(cfg.samples_per_pixel);
             double const rcol  = std::pow(pixel_color.get_x() * scale, 1.0 / cfg.gamma);
             double const gcol  = std::pow(pixel_color.get_y() * scale, 1.0 / cfg.gamma);
@@ -245,17 +246,19 @@ int main(int argc, char * argv[]) {
 
             render::vector color{rcol, gcol, bcol};
 
-            // Calcula índice en el buffer (fila j invertida para formato PPM), es decir, la fila 0 en la imagen es la última en el buffer
-            auto const buffer_row = static_cast<size_t>(image_height - 1 - j);   // Fila invertida porque PPM empieza desde abajo
-            auto const buffer_idx =                                              
-                buffer_row * static_cast<size_t>(image_width) + static_cast<size_t>(i);  
+            // Calcula índice en el buffer (fila j invertida para formato PPM), es decir, la fila 0
+            // en la imagen es la última en el buffer
+            auto const buffer_row = static_cast<size_t>(
+                image_height - 1 - j);  // Fila invertida porque PPM empieza desde abajo
+            auto const buffer_idx =
+                buffer_row * static_cast<size_t>(image_width) + static_cast<size_t>(i);
             pixel_buffer[buffer_idx] = color;
           }
         }
       },
       partitioner);
 
-  // ESCRITURA SECUENCIAL AL ARCHIVO 
+  // ESCRITURA SECUENCIAL AL ARCHIVO
 
   // Escribe todos los píxeles al archivo PPM en orden
   for (auto const & color : pixel_buffer) {
