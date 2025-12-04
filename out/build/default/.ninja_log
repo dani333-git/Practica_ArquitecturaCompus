@@ -1,0 +1,11 @@
+# ninja log v5
+99	884	1764886408057473200	common/CMakeFiles/common.dir/Release/src/vector.cpp.o	b9e1d3ab0238e6fa
+102	2734	1764886409763841300	common/CMakeFiles/common.dir/Release/src/esfera.cpp.o	d187374d7678bf9f
+115	2835	1764886409865354000	common/CMakeFiles/common.dir/Release/src/config.cpp.o	4b1d7d6be744ec26
+105	2858	1764886409878056800	common/CMakeFiles/common.dir/Release/src/cilindro.cpp.o	5cac340537d2e4a
+108	3043	1764886410051426600	common/CMakeFiles/common.dir/Release/src/material.cpp.o	3dd6f0ceac10a7dd
+120	3293	1764886410282304900	par/CMakeFiles/render-par.dir/Release/src/raytracer.cpp.o	60dd4019f495b237
+111	3762	1764886410714954400	common/CMakeFiles/common.dir/Release/src/scene.cpp.o	d02e1b26a0342f39
+3771	3936	1764886410884257800	common/Release/libcommon.a	47a94040d4d7fd96
+138	8476	1764886438181746500	par/CMakeFiles/render-par.dir/Release/src/main.cpp.o	fa0b7674e97b2147
+8519	8883	1764886438551572500	par/Release/render-par	9aa48b196ad78300

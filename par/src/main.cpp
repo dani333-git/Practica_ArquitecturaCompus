@@ -1,12 +1,19 @@
 /**
  * Genera una imagen PPM renderizando una escena 3D
+ *
+ * Variables de entorno para configuración de paralelización:
+ *   TBB_NUM_THREADS   - Número máximo de hilos (0 = automático)
+ *   TBB_PARTITIONER   - Estrategia: "auto", "simple", "static" (default: auto)
+ *   TBB_GRAIN_SIZE    - Tamaño de grano (default: 1)
  */
 
 // Bibliotecas estándar de C++
 #include <atomic>    // Para contadores atómicos (generadores thread-local)
 #include <cmath>     // Para funciones matemáticas (pow)
+#include <cstdlib>   // Para getenv()
 #include <fstream>   // Para manejo de archivos (escritura del PPM)
 #include <iostream>  // Para entrada/salida estándar (mensajes en consola)
+#include <optional>  // Para std::optional
 #include <random>    // Para muestreo aleatorio (antialiasing)
 #include <span>      // Para std::span (evitar aritmética de punteros al manejar argv)
 #include <string>    // Para std::string
@@ -34,6 +41,32 @@ using aos::raytracer::ray_color;    // Función principal de trazado de rayos
 using aos::raytracer::write_color;  // Función para escribir colores en formato PPM
 
 namespace {
+
+  /**
+   * @brief Lee una variable de entorno como entero, con valor por defecto
+   */
+  int get_env_int(char const * name, int default_value) {
+    char const * value = std::getenv(name);
+    if (value == nullptr) {
+      return default_value;
+    }
+    try {
+      return std::stoi(value);
+    } catch (...) {
+      return default_value;
+    }
+  }
+
+  /**
+   * @brief Lee una variable de entorno como string, con valor por defecto
+   */
+  std::string get_env_string(char const * name, std::string const & default_value) {
+    char const * value = std::getenv(name);
+    if (value == nullptr) {
+      return default_value;
+    }
+    return std::string(value);
+  }
 
   /**
    * @brief Genera un número aleatorio thread-safe usando generadores locales al hilo con TBB
@@ -154,15 +187,19 @@ int main(int argc, char * argv[]) {
   // Semilla base para generadores aleatorios
   auto const seed_base = static_cast<std::uint64_t>(cfg.ray_rng_seed);
 
-  // Control del número de hilos
-
-  // Lo que sigue implementa el patrón para limitar el número de hilos usados por TBB
-  // Descomentar para limitar el número de hilos (útil para experimentar)
-  // tbb::global_control limit_threads{tbb::global_control::max_allowed_parallelism, 8};
+  // Control del número de hilos mediante variable de entorno TBB_NUM_THREADS
+  // Valor 0 o no definido = automático (TBB decide)
+  int const requested_threads = get_env_int("TBB_NUM_THREADS", 0);
+  std::optional<tbb::global_control> thread_limiter;
+  if (requested_threads > 0) {
+    thread_limiter.emplace(tbb::global_control::max_allowed_parallelism, requested_threads);
+  }
 
   // Consultar el nivel de concurrencia que usará TBB
   int const num_threads = tbb::this_task_arena::max_concurrency();
-  std::cout << "Número de hilos TBB: " << num_threads << "\n\n";
+  std::cout << "Configuración de paralelización:\n";
+  std::cout << "  Hilos solicitados: " << (requested_threads > 0 ? std::to_string(requested_threads) : "auto") << "\n";
+  std::cout << "  Hilos TBB efectivos: " << num_threads << "\n";
 
   // Inicialización de generadores aleatorios locales al hilo con TBB
   // Lo que sigue implementa el patrón de generación de números aleatorios para programación
@@ -192,71 +229,74 @@ int main(int argc, char * argv[]) {
 
   // RENDERIZADO PARALELO CON TBB
 
-  // Tamaño de grano (grain size)
-
+  // Tamaño de grano (grain size) - configurable mediante variable de entorno TBB_GRAIN_SIZE
   // Valores más grandes = menos subdivisiones, menos overhead
   // Valores más pequeños = más subdivisiones, mejor balance de carga
-  int const grain_size_rows = 1;  // Tamaño de grano para filas (ajustable)
-  int const grain_size_cols = 1;  // Tamaño de grano para columnas (ajustable)
+  int const grain_size = get_env_int("TBB_GRAIN_SIZE", 1);
+  auto const grain_size_rows = static_cast<size_t>(grain_size);  // Mismo tamaño para filas y columnas
+  auto const grain_size_cols = static_cast<size_t>(grain_size);
+
+  // Estrategia de partición - configurable mediante variable de entorno TBB_PARTITIONER
+  // Opciones: "auto" (default), "simple", "static"
+  std::string const partitioner_type = get_env_string("TBB_PARTITIONER", "auto");
+
+  std::cout << "  Particionador: " << partitioner_type << "\n";
+  std::cout << "  Tamaño de grano: " << grain_size << "\n\n";
 
   // Rango 2D: filas [0, image_height), columnas [0, image_width)
   // Aqui lo que hacemos es definir el rango 2D para que TBB pueda dividir el trabajo entre hilos
   tbb::blocked_range2d<int> range(0, image_height, grain_size_rows, 0, image_width,
                                   grain_size_cols);
 
-  // Estrategia de partición
+  // Lambda que contiene el trabajo de renderizado por subrango
+  auto render_work = [&](tbb::blocked_range2d<int> const & r) {
+    // Cada hilo procesa un subrango de píxeles
+    for (int j = r.rows().begin(); j < r.rows().end(); ++j) {
+      for (int i = r.cols().begin(); i < r.cols().end(); ++i) {
+        // Muestreo por píxel (antialiasing): promediamos N muestras
+        // Antialiasing mediante jittering: se añade un desplazamiento aleatorio
+        render::vector pixel_color{0.0, 0.0, 0.0};
 
-  // - auto_partitioner: Optimiza automáticamente (RECOMENDADO)
-  // - simple_partitioner: División recursiva simple
-  // - static_partitioner: División estática sin balance de carga
-  tbb::auto_partitioner partitioner;  // Cambiar según experimentación
+        for (int s = 0; s < cfg.samples_per_pixel; ++s) {
+          // Genera números aleatorios usando generadores locales al hilo
+          double const su = (i + random_double_tbb(thread_rngs, thread_dists)) /
+                            static_cast<double>(image_width);
+          double const sv = (j + random_double_tbb(thread_rngs, thread_dists)) /
+                            static_cast<double>(image_height);
 
-  // Bucle paralelo principal
-  tbb::parallel_for(
-      range,
-      [&](tbb::blocked_range2d<int> const & r) {
-        // Cada hilo procesa un subrango de píxeles
-        for (int j = r.rows().begin(); j < r.rows().end(); ++j) {
-          for (int i = r.cols().begin(); i < r.cols().end(); ++i) {
-            // Muestreo por píxel (antialiasing): promediamos N muestras
-            // Antialiasing mediante jittering: se añade un desplazamiento aleatorio
-            render::vector pixel_color{0.0, 0.0, 0.0};
+          rayo ray = cam.get_ray(su, sv);
 
-            for (int s = 0; s < cfg.samples_per_pixel; ++s) {
-              // Genera números aleatorios usando generadores locales al hilo
-              double const su = (i + random_double_tbb(thread_rngs, thread_dists)) /
-                                static_cast<double>(image_width);
-              double const sv = (j + random_double_tbb(thread_rngs, thread_dists)) /
-                                static_cast<double>(image_height);
-
-              rayo r = cam.get_ray(su, sv);
-
-              // Calcula color recursivamente
-              pixel_color =
-                  pixel_color + ray_color(r, world, cfg.max_depth, light_color, dark_color);
-            }
-
-            // Escala por número de muestras y aplica corrección gamma
-            // Lo que sigue implementa la corrección gamma y el escalado del color promedio por
-            // píxel
-            double const scale = 1.0 / static_cast<double>(cfg.samples_per_pixel);
-            double const rcol  = std::pow(pixel_color.get_x() * scale, 1.0 / cfg.gamma);
-            double const gcol  = std::pow(pixel_color.get_y() * scale, 1.0 / cfg.gamma);
-            double const bcol  = std::pow(pixel_color.get_z() * scale, 1.0 / cfg.gamma);
-
-            render::vector color{rcol, gcol, bcol};
-
-            // Calcula índice en el buffer (fila j invertida para formato PPM), es decir, la fila 0
-            // en la imagen es la última en el buffer
-            auto const buffer_row = static_cast<size_t>(
-                image_height - 1 - j);  // Fila invertida porque PPM empieza desde abajo
-            auto const buffer_idx =
-                buffer_row * static_cast<size_t>(image_width) + static_cast<size_t>(i);
-            pixel_buffer[buffer_idx] = color;
-          }
+          // Calcula color recursivamente
+          pixel_color =
+              pixel_color + ray_color(ray, world, cfg.max_depth, light_color, dark_color);
         }
-      },
-      partitioner);
+
+        // Escala por número de muestras y aplica corrección gamma
+        double const scale = 1.0 / static_cast<double>(cfg.samples_per_pixel);
+        double const rcol  = std::pow(pixel_color.get_x() * scale, 1.0 / cfg.gamma);
+        double const gcol  = std::pow(pixel_color.get_y() * scale, 1.0 / cfg.gamma);
+        double const bcol  = std::pow(pixel_color.get_z() * scale, 1.0 / cfg.gamma);
+
+        render::vector color{rcol, gcol, bcol};
+
+        // Calcula índice en el buffer (fila j invertida para formato PPM)
+        auto const buffer_row = static_cast<size_t>(image_height - 1 - j);
+        auto const buffer_idx =
+            buffer_row * static_cast<size_t>(image_width) + static_cast<size_t>(i);
+        pixel_buffer[buffer_idx] = color;
+      }
+    }
+  };
+
+  // Ejecuta el bucle paralelo con el particionador seleccionado
+  if (partitioner_type == "simple") {
+    tbb::parallel_for(range, render_work, tbb::simple_partitioner{});
+  } else if (partitioner_type == "static") {
+    tbb::parallel_for(range, render_work, tbb::static_partitioner{});
+  } else {
+    // "auto" es el valor por defecto
+    tbb::parallel_for(range, render_work, tbb::auto_partitioner{});
+  }
 
   // ESCRITURA SECUENCIAL AL ARCHIVO
 

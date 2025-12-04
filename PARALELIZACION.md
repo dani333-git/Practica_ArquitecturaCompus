@@ -4,6 +4,46 @@
 
 Se ha implementado una versión paralela del renderizador de rayos utilizando la biblioteca Intel TBB (Threading Building Blocks). La paralelización se ha realizado sobre la versión AOS (Array of Structures) del proyecto original.
 
+## Ejecución en Avignon
+
+### Variables de Entorno para Configuración
+
+El programa acepta las siguientes variables de entorno para configurar la paralelización:
+
+| Variable | Descripción | Valores | Default |
+|----------|-------------|---------|---------|
+| `TBB_NUM_THREADS` | Número máximo de hilos | 1-256, 0=auto | 0 (auto) |
+| `TBB_PARTITIONER` | Estrategia de partición | `auto`, `simple`, `static` | `auto` |
+| `TBB_GRAIN_SIZE` | Tamaño de grano | 1-100+ | 1 |
+
+### Ejemplo de Uso
+
+```bash
+# Configurar parámetros y ejecutar
+export TBB_NUM_THREADS=64
+export TBB_PARTITIONER=auto
+export TBB_GRAIN_SIZE=10
+./render-par config.txt scene.txt output.ppm
+```
+
+### Scripts de Avignon
+
+Ver la guía completa en: `scripts/avignon/README_AVIGNON.md`
+
+```bash
+# Desplegar a Avignon
+./scripts/avignon/deploy_to_avignon.sh TU_USUARIO
+
+# En Avignon - Compilar
+sbatch -p stan scripts/avignon/build_avignon.sh
+
+# En Avignon - Benchmark completo
+sbatch -p stan scripts/avignon/benchmark_full.sh
+
+# En Avignon - Benchmark rápido (verificación)
+sbatch -p stan scripts/avignon/benchmark_quick.sh
+```
+
 ## 1. Zonas Paralelizadas
 
 ### 1.1. Bucle Principal de Renderizado (CRÍTICO)
