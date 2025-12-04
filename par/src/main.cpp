@@ -198,7 +198,8 @@ int main(int argc, char * argv[]) {
   // Consultar el nivel de concurrencia que usará TBB
   int const num_threads = tbb::this_task_arena::max_concurrency();
   std::cout << "Configuración de paralelización:\n";
-  std::cout << "  Hilos solicitados: " << (requested_threads > 0 ? std::to_string(requested_threads) : "auto") << "\n";
+  std::cout << "  Hilos solicitados: "
+            << (requested_threads > 0 ? std::to_string(requested_threads) : "auto") << "\n";
   std::cout << "  Hilos TBB efectivos: " << num_threads << "\n";
 
   // Inicialización de generadores aleatorios locales al hilo con TBB
@@ -233,7 +234,8 @@ int main(int argc, char * argv[]) {
   // Valores más grandes = menos subdivisiones, menos overhead
   // Valores más pequeños = más subdivisiones, mejor balance de carga
   int const grain_size = get_env_int("TBB_GRAIN_SIZE", 1);
-  auto const grain_size_rows = static_cast<size_t>(grain_size);  // Mismo tamaño para filas y columnas
+  auto const grain_size_rows =
+      static_cast<size_t>(grain_size);  // Mismo tamaño para filas y columnas
   auto const grain_size_cols = static_cast<size_t>(grain_size);
 
   // Estrategia de partición - configurable mediante variable de entorno TBB_PARTITIONER
@@ -259,16 +261,15 @@ int main(int argc, char * argv[]) {
 
         for (int s = 0; s < cfg.samples_per_pixel; ++s) {
           // Genera números aleatorios usando generadores locales al hilo
-          double const su = (i + random_double_tbb(thread_rngs, thread_dists)) /
-                            static_cast<double>(image_width);
+          double const su =
+              (i + random_double_tbb(thread_rngs, thread_dists)) / static_cast<double>(image_width);
           double const sv = (j + random_double_tbb(thread_rngs, thread_dists)) /
                             static_cast<double>(image_height);
 
           rayo ray = cam.get_ray(su, sv);
 
           // Calcula color recursivamente
-          pixel_color =
-              pixel_color + ray_color(ray, world, cfg.max_depth, light_color, dark_color);
+          pixel_color = pixel_color + ray_color(ray, world, cfg.max_depth, light_color, dark_color);
         }
 
         // Escala por número de muestras y aplica corrección gamma
