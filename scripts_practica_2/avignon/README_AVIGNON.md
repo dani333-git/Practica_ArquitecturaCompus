@@ -7,11 +7,40 @@ Este documento describe cómo ejecutar los benchmarks del proyecto `render-par` 
 ## Estructura de Scripts
 
 ```
-scripts/avignon/
-├── build_avignon.sh          # Compila el proyecto en stan
-├── benchmark_full.sh         # Benchmark completo de parámetros
-├── benchmark_all_scenes.sh   # Benchmark de todas las escenas
-└── deploy_to_avignon.sh      # Script de despliegue automático
+scripts_practica_2/avignon/
+├── build_avignon.sh            # Compila el proyecto en stan
+├── benchmark_completo.sh       # Benchmark completo de parámetros
+├── bench_hilos.sh              # Evalúa potencias de 2 (1-256 hilos)
+├── bench_part.sh               # Evalúa particionadores
+├── bench_grano.sh              # Evalúa tamaños de grano
+├── bench_scene5_optimizado.sh  # ⭐ OPTIMIZACIÓN ESCENA 5 (IMPORTANTE)
+├── bench_scene5_final.sh       # ⭐ EVALUACIÓN FINAL con config óptima
+├── validate_scene5.sh          # Validación de imágenes generadas
+├── bench_energy_s5.sh          # Benchmark de energía escena 5
+└── deploy_to_avignon.sh        # Script de despliegue automático
+```
+
+## ⭐ IMPORTANTE: Escenario 5
+
+El escenario 5 (config5/scene5) es el **más importante para la calificación**:
+- **Tiempo de referencia para 5/10: 175 segundos**
+- Imagen de 1800px de ancho, 30 samples/pixel, muchos objetos
+
+### Flujo recomendado para evaluar escena 5:
+
+```bash
+# 1. Primero optimiza los parámetros
+sbatch -p stan scripts_practica_2/avignon/bench_scene5_optimizado.sh
+
+# 2. Revisa los resultados y encuentra la mejor configuración
+cat results/scene5_optimization_*.csv
+
+# 3. Modifica bench_scene5_final.sh con los valores óptimos
+# 4. Ejecuta la evaluación final
+sbatch -p stan scripts_practica_2/avignon/bench_scene5_final.sh
+
+# 5. Valida que las imágenes son correctas
+sbatch -p stan scripts_practica_2/avignon/validate_scene5.sh
 ```
 
 ## Método 1: Despliegue Automático (Recomendado)
