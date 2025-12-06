@@ -1,20 +1,19 @@
 #!/bin/bash
 
 # =================================================================
-# Script de Despliegue y Ejecución para Avignon
+# Script de Despliegue para Avignon - Práctica 2
 #
 # Este script automatiza el despliegue del proyecto render-par
-# al clúster Avignon y lanza los trabajos de compilación y benchmark.
+# al clúster Avignon.
 #
-# Uso: ./scripts/avignon/deploy_to_avignon.sh [usuario]
-#
-# Ejemplo: ./scripts/avignon/deploy_to_avignon.sh a0525972
+# Uso: ./deploy_to_avignon.sh [usuario]
+# Ejemplo: ./deploy_to_avignon.sh a0525972
 # =================================================================
 
 set -e
 
 # --- Configuración ---
-AVIGNON_USER="${1:-a0525972}"  # Usuario por defecto o pasado como argumento
+AVIGNON_USER="${1:-a0525972}"
 AVIGNON_HOST="avignon.lab.inf.uc3m.es"
 REMOTE_PROJECT_DIR="~/render_project_avignon"
 LOCAL_PROJECT_DIR=$(pwd)
@@ -50,6 +49,7 @@ tar --exclude-from=.gitignore \
     --exclude='.devcontainer' \
     --exclude='comparison_results' \
     --exclude='image-diff' \
+    --exclude='avignon_benchmark_results' \
     -czf "${TARBALL_NAME}" .
 
 echo -e "${GREEN}✓ Proyecto comprimido ($(du -h ${TARBALL_NAME} | cut -f1))${NC}"
@@ -83,10 +83,9 @@ ssh "${AVIGNON_USER}@${AVIGNON_HOST}" << 'EOF'
     # Crear directorios necesarios
     mkdir -p logs results
     
-    # Dar permisos de ejecución a scripts
-    chmod +x "scripts practica 2/avignon/"*.sh 2>/dev/null || true
-    chmod +x scripts/avignon/*.sh 2>/dev/null || true
-    chmod +x scripts/*.sh 2>/dev/null || true
+    # Dar permisos de ejecución a scripts y convertir finales de línea
+    find scripts_practica_2 -name "*.sh" -exec chmod +x {} \; 2>/dev/null || true
+    find scripts_practica_2 -name "*.sh" -exec sed -i 's/\r$//' {} \; 2>/dev/null || true
     
     echo "--- Preparación completada ---"
     echo "Contenido del proyecto:"
@@ -97,7 +96,7 @@ echo -e "${GREEN}✓ Entorno preparado${NC}"
 
 # 4. Instrucciones para el usuario
 echo ""
-echo -e "${BLUE}==================================================================="
+echo -e "${BLUE}===================================================================""
 echo "                    DESPLIEGUE COMPLETADO"
 echo "===================================================================${NC}"
 echo ""
@@ -110,21 +109,18 @@ echo ""
 echo "  cd ~/render_project_avignon"
 echo ""
 echo -e "${YELLOW}Para COMPILAR:${NC}"
-echo "  sbatch -p stan 'scripts practica 2/avignon/build_avignon.sh'"
+echo "  sbatch scripts_practica_2/avignon/build_avignon.sh"
 echo ""
-echo -e "${YELLOW}Para BENCHMARK COMPLETO (después de compilar):${NC}"
-echo "  sbatch -p stan --dependency=afterok:<JOB_ID_BUILD> 'scripts practica 2/avignon/benchmark_completo.sh'"
-echo ""
-echo -e "${YELLOW}Para BENCHMARKS INDIVIDUALES:${NC}"
-echo "  sbatch -p stan 'scripts practica 2/avignon/bench_hilos.sh'"
-echo "  sbatch -p stan 'scripts practica 2/avignon/bench_part.sh'"
-echo "  sbatch -p stan 'scripts practica 2/avignon/bench_grano.sh'"
+echo -e "${YELLOW}Para BENCHMARKS (después de compilar):${NC}"
+echo "  sbatch scripts_practica_2/avignon/bench_hilos.sh   # Evaluación de hilos (escena 5)"
+echo "  sbatch scripts_practica_2/avignon/bench_part.sh    # Evaluación de particionadores"  
+echo "  sbatch scripts_practica_2/avignon/bench_grano.sh   # Evaluación de tamaño de grano"
 echo ""
 echo -e "${YELLOW}Para ver estado de trabajos:${NC}"
 echo "  squeue -u ${AVIGNON_USER}"
 echo ""
-echo -e "${YELLOW}Para ver características del nodo stan:${NC}"
-echo "  srun -p stan lscpu"
+echo -e "${YELLOW}Para ver resultados:${NC}"
+echo "  cat results/*.csv"
 echo ""
 
 # Limpiar tarball local

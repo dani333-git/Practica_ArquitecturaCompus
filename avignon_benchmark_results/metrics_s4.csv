@@ -1,0 +1,3 @@
+Config,Scene,Mode,Threads,Time(s),Energy(J),Power(W),Speedup
+4,scene4,SEC,1,114.468761192,20527.06,179.325,1.0
+4,scene4,PAR,64,20.126520277,6644.40,330.132,5.68746
