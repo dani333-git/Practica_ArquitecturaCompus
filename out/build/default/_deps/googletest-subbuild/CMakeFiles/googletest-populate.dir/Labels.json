@@ -2,37 +2,37 @@
 	"sources" : 
 	[
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/CMakeFiles/googletest-populate-Debug"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/CMakeFiles/googletest-populate-Debug"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/CMakeFiles/googletest-populate-(CONFIG).rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/CMakeFiles/googletest-populate-(CONFIG).rule"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/CMakeFiles/(CONFIG)/googletest-populate-complete.rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/CMakeFiles/(CONFIG)/googletest-populate-complete.rule"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-build.rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-build.rule"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-configure.rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-configure.rule"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-download.rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-download.rule"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-install.rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-install.rule"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-mkdir.rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-mkdir.rule"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-patch.rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-patch.rule"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-test.rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-test.rule"
 		},
 		{
-			"file" : "/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-update.rule"
+			"file" : "/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3\u00ba carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/(CONFIG)/googletest-populate-update.rule"
 		}
 	],
 	"target" : 

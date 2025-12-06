@@ -1,3 +1,3 @@
-/workspace/out/build/default/_deps/gsl-subbuild/CMakeFiles/gsl-populate.dir
-/workspace/out/build/default/_deps/gsl-subbuild/CMakeFiles/edit_cache.dir
-/workspace/out/build/default/_deps/gsl-subbuild/CMakeFiles/rebuild_cache.dir
+/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/gsl-subbuild/CMakeFiles/gsl-populate.dir
+/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/gsl-subbuild/CMakeFiles/edit_cache.dir
+/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/gsl-subbuild/CMakeFiles/rebuild_cache.dir

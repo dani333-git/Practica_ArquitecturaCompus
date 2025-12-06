@@ -1,0 +1,4 @@
+threads,partitioner,grain_size,run,time
+128,simple,1,1,0.281350071
+128,static,1,1,0.289506586
+128,auto,1,1,0.284399334

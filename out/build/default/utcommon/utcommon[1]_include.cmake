@@ -1,5 +1,0 @@
-if(EXISTS "/workspace/out/build/default/utcommon/utcommon[1]_tests.cmake")
-  include("/workspace/out/build/default/utcommon/utcommon[1]_tests.cmake")
-else()
-  add_test(utcommon_NOT_BUILT utcommon_NOT_BUILT)
-endif()
