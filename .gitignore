@@ -1,4 +1,4 @@
-out/**render-project.tar.gz
+out/
 test_data/traces/expected/trace2lite.txt
 test_data/traces/expected/trace3lite.txt
 test_data/traces/expected/trace4lite.txt
