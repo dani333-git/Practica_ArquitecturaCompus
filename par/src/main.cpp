@@ -21,7 +21,7 @@
 
 // Bibliotecas de TBB para paralelización
 #include <tbb/blocked_range2d.h>             // Para rangos 2D en parallel_for
-#include <tbb/enumerable_thread_specific.h>  // Para almacenamiento local al hilo
+#include <tbb/enumerable_thread_specific.h>  // (antes usado para RNG por hilo; ya no es necesario pero dejar por compatibilidad)
 #include <tbb/global_control.h>              // Para controlar el número de hilos
 #include <tbb/parallel_for.h>                // Para iteraciones paralelas
 #include <tbb/partitioner.h>                 // Para estrategias de partición
@@ -68,29 +68,9 @@ namespace {
     return std::string(value);
   }
 
-  /**
-   * @brief Genera un número aleatorio thread-safe usando generadores locales al hilo con TBB
-   *
-   * Esta función implementa el patrón de generación de números aleatorios para
-   * programación paralela usando tbb::enumerable_thread_specific
-   *
-   * Cada hilo obtiene su propio generador con una semilla única generada a partir
-   * de un contador atómico global (inicializado en el main).
-   *
-   * @param thread_rngs  Objeto TBB con almacenamiento local al hilo para generadores
-   * @param thread_dists Objeto TBB con almacenamiento local al hilo para distribuciones
-   * @return double Número aleatorio en el rango [0.0, 1.0)
-   */
-  double random_double_tbb(
-      tbb::enumerable_thread_specific<std::mt19937> & thread_rngs,
-      tbb::enumerable_thread_specific<std::uniform_real_distribution<double>> & thread_dists) {
-    // Accede al generador local del hilo actual
-    auto & rng = thread_rngs.local();
-    // Accede a la distribución local del hilo actual
-    auto & dist = thread_dists.local();
-    // Genera y retorna un número aleatorio
-    return dist(rng);
-  }
+  // Nota: la generación de números aleatorios por hilo se ha sustituido por
+  // un esquema determinista por píxel (seed derivada de seed_base + pixel_index)
+  // para garantizar reproducibilidad independiente del particionador/hilos.
 
 }  // namespace
 
@@ -202,18 +182,10 @@ int main(int argc, char * argv[]) {
             << (requested_threads > 0 ? std::to_string(requested_threads) : "auto") << "\n";
   std::cout << "  Hilos TBB efectivos: " << num_threads << "\n";
 
-  // Inicialización de generadores aleatorios locales al hilo con TBB
-  // Lo que sigue implementa el patrón de generación de números aleatorios para programación
-  // paralela usando tbb::enumerable_thread_specific
-  tbb::enumerable_thread_specific<std::mt19937> thread_rngs{[seed_base] {
-    static std::atomic<std::uint64_t> counter{0};
-    auto const next_id = counter.fetch_add(1);  // Obtener un ID único por hilo
-    return std::mt19937{seed_base + next_id};   // Devuelve un generador con semilla única
-  }};
-
-  // Distribución uniforme [0.0, 1.0) para muestreo
-  tbb::enumerable_thread_specific<std::uniform_real_distribution<double>> thread_dists{
-    [] { return std::uniform_real_distribution<double>(0.0, 1.0); }};
+  // Nota: en lugar de usar generadores por hilo, usamos un generador por píxel
+  // inicializado con una semilla derivada de seed_base + pixel_index. Esto hace
+  // que la secuencia de números aleatorios por píxel sea determinista e
+  // independiente del particionador y del número de hilos.
 
   // Convertir colores de fondo de std::array a render::vector
   vector light_color{cfg.background_light_color[0], cfg.background_light_color[1],
@@ -259,12 +231,16 @@ int main(int argc, char * argv[]) {
         // Antialiasing mediante jittering: se añade un desplazamiento aleatorio
         render::vector pixel_color{0.0, 0.0, 0.0};
 
+        // Inicializar un generador de números aleatorios específico para este píxel
+        std::uint64_t const pixel_index = static_cast<std::uint64_t>(j) *
+                                          static_cast<std::uint64_t>(image_width) +
+                                          static_cast<std::uint64_t>(i);
+        std::mt19937_64 pixel_rng(static_cast<std::mt19937_64::result_type>(seed_base + pixel_index));
+        std::uniform_real_distribution<double> pixel_dist(0.0, 1.0);
+
         for (int s = 0; s < cfg.samples_per_pixel; ++s) {
-          // Genera números aleatorios usando generadores locales al hilo
-          double const su =
-              (i + random_double_tbb(thread_rngs, thread_dists)) / static_cast<double>(image_width);
-          double const sv = (j + random_double_tbb(thread_rngs, thread_dists)) /
-                            static_cast<double>(image_height);
+          double const su = (i + pixel_dist(pixel_rng)) / static_cast<double>(image_width);
+          double const sv = (j + pixel_dist(pixel_rng)) / static_cast<double>(image_height);
 
           rayo ray = cam.get_ray(su, sv);
 

@@ -1,37 +1,21 @@
 # ninja log v5
-57	73	1765016703627955300	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-build	83ae25d4fbf5791b
-103	129	1765016703684288400	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-done	4bbc99da7c260b7
-57	73	1765016703627955300	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-build	83ae25d4fbf5791b
-73	88	1765016703643709300	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-install	52d17bc5fe593c06
-42	57	1765016703612576900	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-configure	1d8ac16ffaa71a34
-35	2674	1764932967838805000	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-download	11392aa8efc1bc1c
-3	34	1764932965198615500	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-mkdir	c992e4e2a97f1dbf
-88	103	1765016703658789200	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-test	6fa4327677f8b18a
-3	34	1764932965198615500	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-mkdir	c992e4e2a97f1dbf
-88	103	1765016703658789200	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-test	6fa4327677f8b18a
-103	129	1765016703684288400	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/CMakeFiles/Debug/googletest-populate-complete	4bbc99da7c260b7
-103	129	1765016703684288400	CMakeFiles/Debug/googletest-populate-complete	4bbc99da7c260b7
-2	25	0	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-update	539d26dc7f4a9c40
-2	25	0	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-update	539d26dc7f4a9c40
-35	2674	1764932967838805000	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-download	11392aa8efc1bc1c
-42	57	1765016703612576900	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-configure	1d8ac16ffaa71a34
-25	42	1765016703597599900	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-patch	b03073d8e30994a9
-25	42	1765016703597599900	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-patch	b03073d8e30994a9
-103	129	1765016703684288400	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-done	4bbc99da7c260b7
-73	88	1765016703643709300	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-install	52d17bc5fe593c06
-1	22	0	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-update	539d26dc7f4a9c40
-1	22	0	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-update	539d26dc7f4a9c40
-22	40	1765016704033138000	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-patch	b03073d8e30994a9
-22	40	1765016704033138000	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-patch	b03073d8e30994a9
-40	56	1765016704049857300	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-configure	1d8ac16ffaa71a34
-40	56	1765016704049857300	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-configure	1d8ac16ffaa71a34
-56	72	1765016704065442100	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-build	83ae25d4fbf5791b
-56	72	1765016704065442100	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-build	83ae25d4fbf5791b
-72	86	1765016704079568600	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-install	52d17bc5fe593c06
-72	86	1765016704079568600	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-install	52d17bc5fe593c06
-86	102	1765016704094984800	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-test	6fa4327677f8b18a
-86	102	1765016704094984800	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-test	6fa4327677f8b18a
-102	125	1765016704118537000	CMakeFiles/Debug/googletest-populate-complete	4bbc99da7c260b7
-102	125	1765016704118537000	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-done	4bbc99da7c260b7
-102	125	1765016704118537000	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/CMakeFiles/Debug/googletest-populate-complete	4bbc99da7c260b7
-102	125	1765016704118537000	/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-done	4bbc99da7c260b7
+83	145	1765315697111264400	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-mkdir	789153c96e4d6b81
+83	145	1765315697111264400	/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-mkdir	789153c96e4d6b81
+155	179574	1765315875794364000	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-download	cadd5c0e8b419b7
+155	179574	1765315875794364000	/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-download	cadd5c0e8b419b7
+179581	179805	0	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-update	18dc737c52f768e8
+179581	179805	0	/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-update	18dc737c52f768e8
+179810	179833	1765315876036591900	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-patch	8ce483536ebd2a55
+179810	179833	1765315876036591900	/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-patch	8ce483536ebd2a55
+179841	179865	1765315876065904400	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-configure	94315cd4aa6b377f
+179841	179865	1765315876065904400	/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-configure	94315cd4aa6b377f
+179871	179894	1765315876092074900	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-build	ca34d695d415a3f3
+179871	179894	1765315876092074900	/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-build	ca34d695d415a3f3
+179901	179924	1765315876121957400	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-install	ea3e0f0a59b637ad
+179901	179924	1765315876121957400	/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-install	ea3e0f0a59b637ad
+179931	179955	1765315876149840500	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-test	15a80b114cf06a07
+179931	179955	1765315876149840500	/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-test	15a80b114cf06a07
+179961	180001	1765315876192998600	CMakeFiles/Debug/googletest-populate-complete	dcfd7bdf5b9b03a2
+179961	180001	1765315876192998600	googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-done	dcfd7bdf5b9b03a2
+179961	180001	1765315876192998600	/workspace/out/build/default/_deps/googletest-subbuild/CMakeFiles/Debug/googletest-populate-complete	dcfd7bdf5b9b03a2
+179961	180001	1765315876192998600	/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/src/googletest-populate-stamp/Debug/googletest-populate-done	dcfd7bdf5b9b03a2

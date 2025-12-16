@@ -2,6 +2,6 @@
 # The patch step will be re-executed if anything in this file changes.
 # No other meaning or use of this file is supported.
 
-command (connected)=/usr/bin/cmake;-Dcan_fetch=YES;-P;/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/tmp/googletest-populate-gitupdate.cmake
-command (disconnected)=/usr/bin/cmake;-Dcan_fetch=NO;-P;/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/tmp/googletest-populate-gitupdate.cmake
-work_dir=/mnt/523A6AA23A6A8339/Users/xurso/Documents/uni/3º carrera/arquitectura/render-2025-par-p80-05/out/build/default/_deps/googletest-src
+command (connected)=/usr/bin/cmake;-Dcan_fetch=YES;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/tmp/googletest-populate-gitupdate.cmake
+command (disconnected)=/usr/bin/cmake;-Dcan_fetch=NO;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/workspace/out/build/default/_deps/googletest-subbuild/googletest-populate-prefix/tmp/googletest-populate-gitupdate.cmake
+work_dir=/workspace/out/build/default/_deps/googletest-src
